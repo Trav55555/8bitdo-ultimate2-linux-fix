@@ -1,0 +1,5 @@
+# uinput: Steam Input needs this to create virtual gamepads
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+
+# hidraw: Proton winebus reads controller input through hidraw, not /dev/input
+KERNEL=="hidraw*", ATTRS{idVendor}=="2dc8", TAG+="uaccess"
